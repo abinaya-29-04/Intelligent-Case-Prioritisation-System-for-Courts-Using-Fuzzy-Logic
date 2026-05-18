@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div style="max-width:500px;margin:0 auto;padding:60px 0;text-align:center">
+  <h1>Welcome</h1>
+  <p class="small">Select an option:</p>
+  <div style="display:flex;flex-direction:column;gap:16px;margin-top:40px">
+    <a href="/dashboard" class="btn">Dashboard</a>
+    <a href="/add_case" class="btn secondary">Add Case</a>
+    <a href="/case_list" class="btn secondary">Case List</a>
+  </div>
+</div>
+{% endblock %}

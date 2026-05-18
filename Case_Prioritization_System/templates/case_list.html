@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+{% extends "base.html" %}
+{% block title %}Case List{% endblock %}
+
+{% block content %}
+<div style="max-width:1200px;margin:0 auto;padding:24px 0">
+  {% if cases %}
+    {% set grouped = {} %}
+    {% for c in cases %}
+      {% set date_key = (c.uploaded_at or 'Unknown')[:10] %}
+      {% if date_key not in grouped %}
+        {% set _ = grouped.update({date_key: []}) %}
+      {% endif %}
+      {% set _ = grouped[date_key].append(c) %}
+    {% endfor %}
+    
+    {% for date, day_cases in grouped.items() %}
+    <div class="card" style="margin-bottom:24px">
+      <div class="group-title">
+        <h3>Uploaded on {{ date }}</h3>
+        <span class="small">({{ day_cases|length }} cases)</span>
+      </div>
+      <table style="width:100%;border-collapse:collapse;margin-top:12px">
+        <thead>
+          <tr style="text-align:left;color:var(--text-light)">
+            <th>Rank</th>
+            <th>Filename</th>
+            <th>Priority</th>
+            <th>Category</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in day_cases %}
+          <tr style="border-top:1px solid var(--light-bg)">
+            <td style="font-weight:500">{{ loop.index }}</td>
+            <td>{{ c.filename }}</td>
+            <td><strong>{{ "%.1f"|format(c.priority) }}</strong></td>
+            <td>
+              <span class="badge {% if (c.category_label or '').lower() == 'high' %}high{% elif (c.category_label or '').lower() == 'med' %}med{% else %}low{% endif %}">
+                {{ c.category_label or '—' }}
+              </span>
+            </td>
+            <td class="small">{{ (c.uploaded_at or '—')[11:16] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endfor %}
+  {% else %}
+  <div class="card" style="text-align:center;padding:60px">
+    <h3>No Cases Yet</h3>
+    <p class="small">Upload files from <a href="/dashboard">Dashboard</a> or <a href="/add_case">add manually</a>.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

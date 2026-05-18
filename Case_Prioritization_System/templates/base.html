@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Case Prioritization System{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <div class="site">
+      <div class="header">
+        <div class="brand">
+          <div class="logo">CP</div>
+          <div>
+            <div class="title">Case Prioritization System</div>
+            <div class="small">Intelligent Fuzzy Logic Prioritization</div>
+          </div>
+        </div>
+        <div class="nav">
+          <span class="small">Signed in as: {{ session.user or 'user' }}</span>
+          <a href="/rules">Edit Rules</a>
+          <a href="/logout">Logout</a>
+        </div>
+      </div>
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    {% if request.endpoint != 'home' and request.endpoint != 'login' %}
+    <div style="position:fixed;bottom:20px;right:20px;z-index:1000">
+      <a href="/" class="btn" style="background:#3498db;color:white;padding:10px 16px;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,0.2);text-decoration:none">← Back</a>
+    </div>
+    {% endif %}
+    <script src="/static/app.js"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

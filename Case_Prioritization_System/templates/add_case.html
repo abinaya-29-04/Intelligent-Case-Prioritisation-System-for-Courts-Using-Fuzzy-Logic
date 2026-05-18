@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+{% extends "base.html" %}
+{% block title %}Add Case{% endblock %}
+
+{% block content %}
+<div style="max-width:600px;margin:0 auto;padding:24px 0">
+  <div class="card">
+    <h2>Manual Case Entry</h2>
+    <p class="small">Enter case details directly without file upload.</p>
+    <form method="post" action="/add_case">
+      <div class="form-group">
+        <label>Case Severity</label>
+        <select name="severity">
+          <option value="2">Low</option>
+          <option value="5" selected>Medium</option>
+          <option value="9">High</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Case Age (months)</label>
+        <input type="number" name="age" min="0" max="120" value="40" required />
+      </div>
+      <div class="form-group">
+        <label>Public Importance</label>
+        <select name="public_importance">
+          <option value="2">Low</option>
+          <option value="5" selected>Medium</option>
+          <option value="9">High</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Number of Adjournments</label>
+        <input type="number" name="adjournments" min="0" max="20" value="0" required />
+      </div>
+      <div class="form-group">
+        <label>Sensitivity</label>
+        <select name="sensitivity">
+          <option value="2">Low</option>
+          <option value="5" selected>Medium</option>
+          <option value="9">High</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Notes (optional)</label>
+        <textarea name="notes" rows="4" placeholder="Additional case details..."></textarea>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:20px">
+        <button class="btn" type="submit">Add & Prioritize Case</button>
+        <a class="btn secondary" href="/case_list">View Case List</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

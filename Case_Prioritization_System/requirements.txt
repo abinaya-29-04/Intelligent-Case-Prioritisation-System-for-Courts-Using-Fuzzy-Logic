@@ -1,0 +1,11 @@
+Flask>=2.0
+python-docx>=0.8.11
+
+# PDF extraction
+PyPDF2>=2.0
+
+# Testing
+pytest>=7.0
+ 
+# PDF generation
+fpdf2>=2.7.2

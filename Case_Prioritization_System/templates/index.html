@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div style="max-width:900px;margin:0 auto;padding:24px 0">
+  <div class="card">
+    <h2>Upload Files</h2>
+    <p class="small">Upload case files (.txt, .docx, .pdf).</p>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Select Files</label>
+        <input type="file" name="casefile" multiple accept=".txt,.docx,.pdf" required />
+      </div>
+      <button class="btn" type="submit">Upload Files</button>
+    </form>
+  </div>
+
+  {% if files %}
+  <div class="card" style="margin-top:24px">
+    <h3>Current Uploaded Files ({{ files|length }})</h3>
+    <div class="file-list">
+      {% for f in files %}
+        <span class="file-pill">{{ f }}</span>
+      {% endfor %}
+    </div>
+    <div style="margin-top:20px">
+      <a href="/process" class="btn">Prioritize Current Files</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

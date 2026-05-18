@@ -1,0 +1,24 @@
+{
+  "labels": [
+    {
+      "id": "low",
+      "name": "Normal",
+      "value": 20.0
+    },
+    {
+      "id": "med",
+      "name": "High",
+      "value": 50.0
+    },
+    {
+      "id": "high",
+      "name": "Critical",
+      "value": 85.0
+    }
+  ],
+  "weights": {
+    "adj_high_to_high": 0.6,
+    "both_weight": 1.0
+  },
+  "default_priority": 40.0
+}

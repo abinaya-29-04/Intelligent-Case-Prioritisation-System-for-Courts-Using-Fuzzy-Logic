@@ -1,0 +1,71 @@
+{% if labels %}
+  {% for lab in labels %}
+    {% set group = grouped.get(lab.id, []) %}
+    <div class="card">
+      <div class="group-title">
+        <h3>{{ lab.name }} <span class="small">({{ group|length }} cases)</span></h3>
+        <span class="badge {% if lab.id == 'high' or lab.id == 'critical' %}high{% elif lab.id == 'med' or lab.id == 'high' %}med{% else %}low{% endif %}">Priority Center: {{ lab.value }}</span>
+      </div>
+      {% if group %}
+        <div class="grid">
+          {% for item in group %}
+          <div class="case-card" data-priority="{{ item.priority }}">
+            <div class="case-header">
+              <div>
+                <div class="case-name">{{ item.category_rank_str }} - {{ item.filename }}</div>
+                <div class="meta">Priority Score: <strong>{{ item.priority }}</strong></div>
+              </div>
+              <div>
+                {% set cat = item.category_label.lower() %}
+                <span class="badge {{ 'high' if cat == 'high' or cat == 'critical' else ('med' if cat == 'med' or cat == 'high' else 'low') }}">{{ item.category_label }}</span>
+              </div>
+            </div>
+            <div class="meta">
+              <strong>Severity:</strong> {{ item.features.severity }} | 
+              <strong>Age:</strong> {{ item.features.age }} | 
+              <strong>Adjournments:</strong> {{ item.features.adjournments }}
+            </div>
+            <div class="priority-bar">
+              <div class="priority-bar-fill" style="width: {{ item.priority }}%"></div>
+            </div>
+            <details>
+              <summary>View Details</summary>
+              <div style="margin-top: 10px;">
+                <pre>{{ item.text }}</pre>
+                <div class="meta">
+                  <strong>Rule Activations:</strong>
+                  <ul style="margin-top: 5px;">
+                    {% for a in item.explanation.activations %}
+                      <li>{{ a.rule }} - {{ '%.3f'|format(a.activation) }}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="small">No cases in this priority category.</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="card">
+    <h3>All Prioritized Cases</h3>
+    {% if ranked %}
+      <div class="grid">
+        {% for item in ranked %}
+        <div class="case-card">
+          <div class="case-header">
+            <div class="case-name">{{ item.filename }}</div>
+            <div class="meta">Priority: {{ item.priority }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="small">No cases to display.</p>
+    {% endif %}
+  </div>
+{% endif %}

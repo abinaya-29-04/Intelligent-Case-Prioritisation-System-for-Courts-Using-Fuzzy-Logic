@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+{% extends "base.html" %}
+{% block title %}Rules Configuration{% endblock %}
+
+{% block content %}
+<div style="max-width:900px;margin:0 auto;padding:24px 0">
+  <div class="card">
+    <h2>Fuzzy Rules Configuration</h2>
+    <p class="small">Edit the JSON configuration for fuzzy logic rules, weights, and priority labels. Changes saved to rules.json and applied immediately.</p>
+    <form method="post" action="/rules">
+      <div class="form-group">
+        <label>rules.json Configuration</label>
+        <textarea name="rules" class="rules-textarea" rows="20">{{ rules_json }}</textarea>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px">
+        <button class="btn" type="submit">Save Rules</button>
+        <a class="btn secondary" href="/">Back to Dashboard</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

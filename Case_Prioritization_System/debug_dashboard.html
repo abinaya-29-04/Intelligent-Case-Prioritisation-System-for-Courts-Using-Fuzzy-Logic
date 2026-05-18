@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prioritized Cases Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="site">
+      <div class="header">
+        <div class="brand">
+          <div class="logo">CP</div>
+          <div>
+            <div class="title">Prioritized Cases</div>
+            <div class="small">Ranked by urgency — grouped view</div>
+          </div>
+        </div>
+        <div class="controls">
+          <a href="/" class="btn secondary">← Back</a>
+          <div class="export-row">
+            <a class="btn" href="/export/csv">Export CSV</a>
+            <a class="btn" href="/export/pdf">Export PDF</a>
+            <a class="btn" href="/rules">Edit Rules</a>
+          </div>
+        </div>
+      </div>
+
+      
+        
+          
+          <div class="card">
+            <div class="group-title">
+              <h3>Normal <span class="small">(1)</span></h3>
+              <div class="small">Center: 20.0</div>
+            </div>
+            
+              <div class="grid">
+                
+                <div class="case-card" data-priority="30.0">
+                  <div class="case-header">
+                    <div>
+                      <div class="case-name">Low 1 — case_property.txt</div>
+                      <div class="meta">Priority: <strong>30.0</strong></div>
+                    </div>
+                    <div>
+                      
+                      <span class="badge low">Low</span>
+                    </div>
+                  </div>
+                  <div class="meta">Severity: 4.0 · Age: 40.0 · Adjourn: 0.0</div>
+                  <div style="margin-top:10px">
+                    <div style="height:10px;background:#eef2ff;border-radius:999px;overflow:hidden">
+                      <div style="height:100%;background:linear-gradient(90deg,#f97316,#ef4444);width:30.0%"></div>
+                    </div>
+                  </div>
+                  <div style="margin-top:8px">
+                    <details>
+                      <summary class="small">Show details</summary>
+                      <div style="margin-top:8px">
+                        <pre></pre>
+                        <div class="small">
+                          <strong>Rule activations:</strong>
+                          <ul>
+                            
+                              <li>severity_high -&gt; high — 0.000</li>
+                            
+                              <li>public_high -&gt; high — 0.000</li>
+                            
+                              <li>sensitivity_high -&gt; high — 0.000</li>
+                            
+                              <li>adjournments_high -&gt; med — 0.000</li>
+                            
+                              <li>adjournments_high -&gt; high — 0.000</li>
+                            
+                              <li>age_young -&gt; med — 0.000</li>
+                            
+                              <li>age_elderly -&gt; med — 0.000</li>
+                            
+                              <li>severity_high AND public_high -&gt; high — 0.000</li>
+                            
+                              <li>severity_med AND sensitivity_med -&gt; med — 0.333</li>
+                            
+                              <li>default_low — 0.667</li>
+                            
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+                
+              </div>
+            
+          </div>
+        
+          
+          <div class="card">
+            <div class="group-title">
+              <h3>High <span class="small">(4)</span></h3>
+              <div class="small">Center: 50.0</div>
+            </div>
+            
+              <div class="grid">
+                
+                <div class="case-card" data-priority="72.0">
+                  <div class="case-header">
+                    <div>
+                      <div class="case-name">High 1 — case_murder.txt</div>
+                      <div class="meta">Priority: <strong>72.0</strong></div>
+                    </div>
+                    <div>
+                      
+                      <span class="badge high">High</span>
+                    </div>
+                  </div>
+                  <div class="meta">Severity: 9.0 · Age: 40.0 · Adjourn: 2.0</div>
+                  <div style="margin-top:10px">
+                    <div style="height:10px;background:#eef2ff;border-radius:999px;overflow:hidden">
+                      <div style="height:100%;background:linear-gradient(90deg,#f97316,#ef4444);width:72.0%"></div>
+                    </div>
+                  </div>
+                  <div style="margin-top:8px">
+                    <details>
+                      <summary class="small">Show details</summary>
+                      <div style="margin-top:8px">
+                        <pre>The accused is charged with murder. The incident was premeditated and is described as extremely violent.
+The victim was an adult. The case is high profile and has attracted media attention.
+Adjourned 2 times due to witness absence.
+</pre>
+                        <div class="small">
+                          <strong>Rule activations:</strong>
+                          <ul>
+                            
+                              <li>severity_high -&gt; high — 0.800</li>
+                            
+                              <li>public_high -&gt; high — 0.800</li>
+                            
+                              <li>sensitivity_high -&gt; high — 0.000</li>
+                            
+                              <li>adjournments_high -&gt; med — 0.000</li>
+                            
+                              <li>adjournments_high -&gt; high — 0.000</li>
+                            
+                              <li>age_young -&gt; med — 0.000</li>
+                            
+                              <li>age_elderly -&gt; med — 0.000</li>
+                            
+                              <li>severity_high AND public_high -&gt; high — 0.800</li>
+                            
+                              <li>severity_med AND sensitivity_med -&gt; med — 0.000</li>
+                            
+                              <li>default_low — 0.200</li>
+                            
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+                
+                <div class="case-card" data-priority="72.0">
+                  <div class="case-header">
+                    <div>
+                      <div class="case-name">High 2 — case_rape.txt</div>
+                      <div class="meta">Priority: <strong>72.0</strong></div>
+                    </div>
+                    <div>
+                      
+                      <span class="badge high">High</span>
+                    </div>
+                  </div>
+                  <div class="meta">Severity: 8.0 · Age: 40.0 · Adjourn: 3.0</div>
+                  <div style="margin-top:10px">
+                    <div style="height:10px;background:#eef2ff;border-radius:999px;overflow:hidden">
+                      <div style="height:100%;background:linear-gradient(90deg,#f97316,#ef4444);width:72.0%"></div>
+                    </div>
+                  </div>
+                  <div style="margin-top:8px">
+                    <details>
+                      <summary class="small">Show details</summary>
+                      <div style="margin-top:8px">
+                        <pre>This case involves sexual assault of a minor. The offence is extremely sensitive and confidential.
+The accused was arrested; the matter is under investigation. The public and child protection agencies are involved.
+Adjourned several times due to psychological evaluation.
+</pre>
+                        <div class="small">
+                          <strong>Rule activations:</strong>
+                          <ul>
+                            
+                              <li>severity_high -&gt; high — 0.600</li>
+                            
+                              <li>public_high -&gt; high — 0.000</li>
+                            
+                              <li>sensitivity_high -&gt; high — 0.800</li>
+                            
+                              <li>adjournments_high -&gt; med — 0.000</li>
+                            
+                              <li>adjournments_high -&gt; high — 0.000</li>
+                            
+                              <li>age_young -&gt; med — 0.000</li>
+                            
+                              <li>age_elderly -&gt; med — 0.000</li>
+                            
+                              <li>severity_high AND public_high -&gt; high — 0.000</li>
+                            
+                              <li>severity_med AND sensitivity_med -&gt; med — 0.000</li>
+                            
+                              <li>default_low — 0.200</li>
+                            
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+                
+                <div class="case-card" data-priority="72.0">
+                  <div class="case-header">
+                    <div>
+                      <div class="case-name">High 3 — testcase.txt</div>
+                      <div class="meta">Priority: <strong>72.0</strong></div>
+                    </div>
+                    <div>
+                      
+                      <span class="badge high">High</span>
+                    </div>
+                  </div>
+                  <div class="meta">Severity: 9.0 · Age: 45.0 · Adjourn: 2.0</div>
+                  <div style="margin-top:10px">
+                    <div style="height:10px;background:#eef2ff;border-radius:999px;overflow:hidden">
+                      <div style="height:100%;background:linear-gradient(90deg,#f97316,#ef4444);width:72.0%"></div>
+                    </div>
+                  </div>
+                  <div style="margin-top:8px">
+                    <details>
+                      <summary class="small">Show details</summary>
+                      <div style="margin-top:8px">
+                        <pre>This is urgent murder age 45 public interest adjourned 2 times</pre>
+                        <div class="small">
+                          <strong>Rule activations:</strong>
+                          <ul>
+                            
+                              <li>severity_high -&gt; high — 0.800</li>
+                            
+                              <li>public_high -&gt; high — 0.800</li>
+                            
+                              <li>sensitivity_high -&gt; high — 0.000</li>
+                            
+                              <li>adjournments_high -&gt; med — 0.000</li>
+                            
+                              <li>adjournments_high -&gt; high — 0.000</li>
+                            
+                              <li>age_young -&gt; med — 0.000</li>
+                            
+                              <li>age_elderly -&gt; med — 0.000</li>
+                            
+                              <li>severity_high AND public_high -&gt; high — 0.800</li>
+                            
+                              <li>severity_med AND sensitivity_med -&gt; med — 0.000</li>
+                            
+                              <li>default_low — 0.200</li>
+                            
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+                
+                <div class="case-card" data-priority="66.5">
+                  <div class="case-header">
+                    <div>
+                      <div class="case-name">Med 1 — case_fraud.txt</div>
+                      <div class="meta">Priority: <strong>66.5</strong></div>
+                    </div>
+                    <div>
+                      
+                      <span class="badge med">Med</span>
+                    </div>
+                  </div>
+                  <div class="meta">Severity: 7.0 · Age: 40.0 · Adjourn: 3.0</div>
+                  <div style="margin-top:10px">
+                    <div style="height:10px;background:#eef2ff;border-radius:999px;overflow:hidden">
+                      <div style="height:100%;background:linear-gradient(90deg,#f97316,#ef4444);width:66.5%"></div>
+                    </div>
+                  </div>
+                  <div style="margin-top:8px">
+                    <details>
+                      <summary class="small">Show details</summary>
+                      <div style="margin-top:8px">
+                        <pre>Allegations of large-scale corruption and financial fraud involving public funds. Several officials are named.
+This matter has attracted national attention and media scrutiny. The case has been adjourned 3 times.
+</pre>
+                        <div class="small">
+                          <strong>Rule activations:</strong>
+                          <ul>
+                            
+                              <li>severity_high -&gt; high — 0.400</li>
+                            
+                              <li>public_high -&gt; high — 0.800</li>
+                            
+                              <li>sensitivity_high -&gt; high — 0.000</li>
+                            
+                              <li>adjournments_high -&gt; med — 0.000</li>
+                            
+                              <li>adjournments_high -&gt; high — 0.000</li>
+                            
+                              <li>age_young -&gt; med — 0.000</li>
+                            
+                              <li>age_elderly -&gt; med — 0.000</li>
+                            
+                              <li>severity_high AND public_high -&gt; high — 0.400</li>
+                            
+                              <li>severity_med AND sensitivity_med -&gt; med — 0.333</li>
+                            
+                              <li>default_low — 0.200</li>
+                            
+                          </ul>
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+                
+              </div>
+            
+          </div>
+        
+          
+          <div class="card">
+            <div class="group-title">
+              <h3>Critical <span class="small">(0)</span></h3>
+              <div class="small">Center: 85.0</div>
+            </div>
+            
+              <p class="small">No cases in this category.</p>
+            
+          </div>
+        
+      
+
+    </div>
+  </body>
+  <script src="/static/app.js"></script>
+</html>
